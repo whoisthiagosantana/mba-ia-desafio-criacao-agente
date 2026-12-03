@@ -33,15 +33,17 @@ def _modelo(variavel: str):
     return nome
 
 
-def _config() -> types.GenerateContentConfig:
-    return types.GenerateContentConfig(
-        # Um pouco de raciocínio melhora a escolha de tools no Flash-Lite.
-        thinking_config=types.ThinkingConfig(thinking_level="low"),
+def _config(variavel: str) -> types.GenerateContentConfig:
+    config = types.GenerateContentConfig(
         # Novas tentativas no Gemini direto (limites do nível gratuito).
         http_options=types.HttpOptions(
             retry_options=types.HttpRetryOptions(attempts=5, initial_delay=2)
         ),
     )
+    if "gemini-3" in nome_do_modelo(variavel):
+        # Um pouco de raciocínio melhora a escolha de tools no Flash-Lite.
+        config.thinking_config = types.ThinkingConfig(thinking_level="low")
+    return config
 
 
 _AREAS = "; ".join(
@@ -66,7 +68,7 @@ def criar_app() -> App:
     regulamento = LlmAgent(
         name="regulamento",
         model=_modelo("MODELO_REGULAMENTO"),
-        generate_content_config=_config(),
+        generate_content_config=_config("MODELO_REGULAMENTO"),
         description=(
             "Responde dúvidas sobre o regulamento interno (horários, regras de "
             "uso, animais, obras, mudanças, garagem, lixo, multas). Envie a "
@@ -87,7 +89,7 @@ def criar_app() -> App:
     reservas = LlmAgent(
         name="reservas",
         model=_modelo("MODELO_RESERVAS"),
-        generate_content_config=_config(),
+        generate_content_config=_config("MODELO_RESERVAS"),
         description="Consulta, faz e cancela reservas das áreas comuns.",
         instruction=_COMUM
         + f"""
@@ -117,7 +119,7 @@ Você cuida das reservas. Áreas: {_AREAS}.
     visitantes = LlmAgent(
         name="visitantes",
         model=_modelo("MODELO_VISITANTES"),
-        generate_content_config=_config(),
+        generate_content_config=_config("MODELO_VISITANTES"),
         description="Lista e autoriza a entrada de visitantes.",
         instruction=_COMUM
         + """
@@ -139,7 +141,7 @@ Você cuida dos visitantes.
     recepcao = LlmAgent(
         name="recepcao",
         model=_modelo("MODELO_PRINCIPAL"),
-        generate_content_config=_config(),
+        generate_content_config=_config("MODELO_PRINCIPAL"),
         description="Agente principal: recebe o morador e distribui o trabalho.",
         instruction=_COMUM
         + """
