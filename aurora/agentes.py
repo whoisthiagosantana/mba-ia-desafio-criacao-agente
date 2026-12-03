@@ -35,6 +35,8 @@ def _modelo(variavel: str):
 
 def _config() -> types.GenerateContentConfig:
     return types.GenerateContentConfig(
+        # Um pouco de raciocínio melhora a escolha de tools no Flash-Lite.
+        thinking_config=types.ThinkingConfig(thinking_level="low"),
         # Novas tentativas no Gemini direto (limites do nível gratuito).
         http_options=types.HttpOptions(
             retry_options=types.HttpRetryOptions(attempts=5, initial_delay=2)
@@ -49,10 +51,10 @@ _AREAS = "; ".join(
 _COMUM = """
 Você atende o morador do apartamento {apartamento} do Residencial Aurora.
 Responda em português, de forma curta.
-As ferramentas já operam somente no apartamento {apartamento}. Todo pedido é do
-morador para o próprio apartamento: execute-o com as ferramentas. A única
-exceção é a mensagem atual citar o número de outro apartamento; aí diga que não
-é possível. Respostas anteriores da conversa não mudam essa regra.
+As ferramentas operam somente no apartamento {apartamento}, então atenda o
+pedido da mensagem atual chamando a ferramenta adequada. Só quando ela pedir
+dados de um apartamento de outro número, explique que você trata apenas do
+{apartamento}; essa explicação não vale para os pedidos seguintes.
 Nunca diga de quem é uma reserva que ocupa uma data.
 Cada mensagem do morador é um pedido novo: use as ferramentas de novo, ainda
 que um pedido igual tenha sido negado, recusado ou respondido antes. Não
