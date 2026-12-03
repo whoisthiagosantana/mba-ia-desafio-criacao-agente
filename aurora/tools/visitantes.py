@@ -8,7 +8,11 @@ from aurora.tools import apartamento_da_sessao, id_da_operacao
 
 
 async def listar_meus_visitantes(tool_context: ToolContext) -> dict:
-    """Lista os visitantes autorizados pelo apartamento do morador desta conversa."""
+    """Lista os visitantes já autorizados.
+
+    Use somente quando o morador perguntar quem está autorizado. Para liberar a
+    entrada de alguém, use autorizar_visitante.
+    """
     apartamento = apartamento_da_sessao(tool_context)
     return {"visitantes": await banco.visitantes_do_apartamento(apartamento)}
 
