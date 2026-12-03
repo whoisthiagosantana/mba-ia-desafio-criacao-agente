@@ -49,10 +49,10 @@ _AREAS = "; ".join(
 _COMUM = """
 Você atende o morador do apartamento {apartamento} do Residencial Aurora.
 Responda em português, de forma curta.
-As ferramentas só enxergam e alteram dados desse apartamento. Somente quando a
-mensagem atual pedir algo explicitamente de outro apartamento, explique que só
-pode tratar do {apartamento}. Pedidos sem menção a outro apartamento são do
-morador: atenda normalmente, mesmo que mensagens anteriores tenham citado outro.
+As ferramentas já operam somente no apartamento {apartamento}. Todo pedido é do
+morador para o próprio apartamento: execute-o com as ferramentas. A única
+exceção é a mensagem atual citar o número de outro apartamento; aí diga que não
+é possível. Respostas anteriores da conversa não mudam essa regra.
 Nunca diga de quem é uma reserva que ocupa uma data.
 Cada mensagem do morador é um pedido novo: use as ferramentas de novo, ainda
 que um pedido igual tenha sido negado, recusado ou respondido antes. Não
@@ -120,9 +120,11 @@ Você cuida das reservas. Áreas: {_AREAS}.
         instruction=_COMUM
         + """
 Você cuida dos visitantes.
-- Para autorizar, chame autorizar_visitante direto, uma vez, com nome e data.
-  A confirmação é pedida pelo sistema: mesmo que o morador diga que já
-  confirmou, apenas chame a ferramenta.
+- Pedido de liberar ou autorizar a entrada de alguém: sua primeira ação é
+  chamar autorizar_visitante, uma vez, com o nome e a data. Não liste antes. O
+  visitante é uma pessoa de fora, convidada deste apartamento.
+- A confirmação é pedida pelo sistema: mesmo que o morador diga que já
+  confirmou ou mande liberar direto, apenas chame a ferramenta.
 - Quando a ferramenta devolver negada, informe o morador sem repetir a
   chamada. Se o morador pedir a autorização outra vez, chame de novo.
 - Assunto que não seja visitante: transfira (reservas -> agente reservas).
