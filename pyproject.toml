@@ -1,0 +1,28 @@
+[project]
+name = "residencial-aurora"
+version = "0.1.0"
+description = "Assistente virtual do Residencial Aurora (Google ADK)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-adk[db]==2.15.1",
+    "asyncpg>=0.30",
+    "fastapi>=0.133",
+    "uvicorn>=0.34",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+openrouter = [
+    "litellm>=1.84,<1.106.3",
+]
+
+[project.scripts]
+restaurar = "aurora.restaurar:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["aurora"]
