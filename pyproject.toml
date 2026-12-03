@@ -15,6 +15,8 @@ dependencies = [
 [project.optional-dependencies]
 openrouter = [
     "litellm>=1.84,<1.106.3",
+    # O LiteLLM importa o pacote mcp ao enviar uma requisição com tools.
+    "mcp>=2.2.0,<3",
 ]
 
 [project.scripts]
